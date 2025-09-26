@@ -10,7 +10,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 
 summarizer = pipeline("summarization", model="facebook/bart-large-cnn")
 
-st.title("📊 MCA Feedback Analysis System - Demo")
+st.title(" MCA Feedback Analysis System - Demo")
 
 uploaded_file = st.file_uploader("Upload Feedback CSV (with a 'feedback' column)", type=["csv"])
 user_input = st.text_area("Or enter feedback comments here (one per line):")
@@ -52,12 +52,12 @@ if df is not None:
             summary_text = " ".join(df['feedback'].astype(str).tolist())[:2000]
             summary = summarizer(summary_text, max_length=120, min_length=40, do_sample=False)[0]['summary_text']
         except Exception:
-            summary = "⚠️ Summarisation model too slow or text too long in demo. Try smaller dataset."
+            summary = " Summarisation model too slow or text too long in demo. Try smaller dataset."
 
-        st.subheader("1️⃣ Sentiment Distribution")
+        st.subheader("1) Sentiment Distribution")
         st.bar_chart(df['sentiment_label'].value_counts())
 
-        st.subheader("2️⃣ Word Cloud of Feedback")
+        st.subheader("2) Word Cloud of Feedback")
         text = " ".join(df['feedback'].astype(str))
         wc = WordCloud(width=800, height=400, background_color="white").generate(text)
         fig, ax = plt.subplots(figsize=(10, 5))
@@ -65,15 +65,16 @@ if df is not None:
         ax.axis("off")
         st.pyplot(fig)
 
-        st.subheader("3️⃣ Feedback Clusters")
+        st.subheader("3) Feedback Clusters")
         st.write(df.groupby("cluster")['feedback'].apply(lambda x: list(x)[:5]))
 
-        st.subheader("4️⃣ Urgent / Outlier Feedback")
+        st.subheader("4) Urgent / Outlier Feedback")
         if len(urgent_feedback) > 0:
             st.warning("⚠️ Critical feedback detected")
             st.write(urgent_feedback.head(10))
         else:
             st.info("No urgent feedback detected")
 
-        st.subheader("5️⃣ AI-Generated Summary")
+        st.subheader("5) AI-Generated Summary")
         st.write(summary)
+
